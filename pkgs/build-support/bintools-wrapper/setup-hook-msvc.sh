@@ -13,7 +13,7 @@ bintoolsWrapper_addLinkVars () {
         # Python and Haskell packages often only have directories like $out/lib/ghc-8.4.3/ or
         # $out/lib/python3.6/, so having them in LDFLAGS just makes the linker search unnecessary
         # directories and bloats the size of the environment variable space.
-        local -a glob=( $1/lib/lib* )
+        local -a glob=( $1/lib/*.lib )
         if [ "${#glob[*]}" -gt 0 ]; then
             export NIX_LDFLAGS_MSVC${role_post}+=" -libpath:$1/lib"
         fi
