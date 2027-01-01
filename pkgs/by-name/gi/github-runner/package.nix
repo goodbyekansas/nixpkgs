@@ -35,13 +35,13 @@ assert builtins.all (
 
 buildDotnetModule (finalAttrs: {
   pname = "github-runner";
-  version = "2.337.0";
+  version = "2.339.1";
 
   src = fetchFromGitHub {
     owner = "actions";
     repo = "runner";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mols1j1f0+ocLA9HFxqU11edqenWWmW9pD0g+Ytthwg=";
+    hash = "sha256-CyiTxmUZ1zZRlQqgz1bL4AdOVJPpXrQqCuH3v/2C6p4=";
     leaveDotGit = true;
     postFetch = ''
       git -C $out rev-parse --short HEAD > $out/.git-revision
